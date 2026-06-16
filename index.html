@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>動物英文配對遊戲</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="game-container">
+        <h1>動物英文配對遊戲</h1>
+        <p class="subtitle">翻開卡片，配對動物和它的英文名字！</p>
+        
+        <a href="games.html" class="home-btn">回首頁</a>
+        
+        <div class="game-board" id="gameBoard">
+            <!-- 卡片會由JavaScript動態生成 -->
+        </div>
+        
+        <div class="game-info">
+            <div class="moves">翻牌次數：<span id="movesCount">0</span></div>
+            <div class="timer">時間：<span id="timer">00:00</span></div>
+            <button id="restartBtn">重新開始</button>
+        </div>
+        
+        <div class="credits">
+            <p>製作人：81410320</p>
+        </div>
+    </div>
+    
+    <!-- 鼓勵彈窗 -->
+    <div class="celebration-overlay" id="celebrationOverlay">
+        <div class="celebration-content">
+            <div class="confetti" id="confetti"></div>
+            <h2>🎉 太棒了！🎉</h2>
+            <p>你成功配對了所有動物！</p>
+            <p>翻牌次數：<span id="finalMoves">0</span> 次</p>
+            <p>使用時間：<span id="finalTime">00:00</span></p>
+            <button id="playAgainBtn">再玩一次</button>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>

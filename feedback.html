@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>遊戲設計心得</title>
+    <link rel="stylesheet" href="feedback.css">
+</head>
+<body>
+    <div class="game-container">
+        <h1>遊戲設計心得</h1>
+        <p class="subtitle">三種遊戲的設計理念與開發過程</p>
+
+        <a href="games.html" class="home-btn">回首頁</a>
+
+        <div class="menu-screen" id="menuScreen">
+            <div class="game-list">
+                <div class="game-item" onclick="showDesign('animal')">
+                    <span class="game-icon">🃏</span>
+                    <span class="game-name">動物英文配對</span>
+                    <span class="arrow">▶</span>
+                </div>
+                <div class="game-item" onclick="showDesign('fruit')">
+                    <span class="game-icon">🍉</span>
+                    <span class="game-name">水果切盤</span>
+                    <span class="arrow">▶</span>
+                </div>
+                <div class="game-item" onclick="showDesign('balloon')">
+                    <span class="game-icon">🎈</span>
+                    <span class="game-name">氣球破破</span>
+                    <span class="arrow">▶</span>
+                </div>
+                <div class="game-item" onclick="showDesign('summary')">
+                    <span class="game-icon">📊</span>
+                    <span class="game-name">總結</span>
+                    <span class="arrow">▶</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="design-area" id="designArea" style="display:none;">
+            <h2 id="designTitle"></h2>
+            <div class="design-content" id="designContent"></div>
+            <button class="btn-back" onclick="backToMenu()">返回選單</button>
+        </div>
+
+        <div class="credits">
+            <p>製作人：81410320</p>
+        </div>
+    </div>
+
+    <script src="feedback.js"></script>
+</body>
+</html>

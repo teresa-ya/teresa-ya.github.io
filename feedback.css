@@ -1,0 +1,345 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(135deg, #a29bfe 0%, #6c5ce7 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.game-container {
+    background: white;
+    border-radius: 24px;
+    padding: 30px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+    text-align: center;
+    max-width: 600px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+h1 {
+    font-size: 2.2rem;
+    color: #6c5ce7;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    color: #636e72;
+    font-size: 1rem;
+    margin-bottom: 15px;
+}
+
+.home-btn {
+    display: inline-block;
+    padding: 8px 20px;
+    margin-bottom: 15px;
+    font-size: 0.95rem;
+    font-weight: bold;
+    color: white;
+    background: linear-gradient(135deg, #636e72, #2d3436);
+    border-radius: 20px;
+    text-decoration: none;
+    transition: all 0.3s;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+
+.home-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+
+/* ===== 遊戲選單 ===== */
+.game-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.game-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px 15px;
+    background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+    border-radius: 16px;
+    cursor: pointer;
+    transition: all 0.3s;
+    border: 2px solid transparent;
+    text-align: center;
+}
+
+.game-item:hover {
+    transform: translateY(-5px);
+    border-color: #6c5ce7;
+    box-shadow: 0 4px 15px rgba(108,92,231,0.2);
+}
+
+.game-icon {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+}
+
+.game-name {
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: #2d3436;
+    text-align: center;
+}
+
+.arrow {
+    display: none;
+}
+
+/* ===== 評分區 ===== */
+.rate-area h2 {
+    font-size: 1.4rem;
+    color: #2d3436;
+    margin-bottom: 25px;
+}
+
+.emoji-options {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.emoji-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 15px;
+    background: #f8f9fa;
+    border-radius: 16px;
+    cursor: pointer;
+    transition: all 0.3s;
+    border: 3px solid transparent;
+    min-width: 80px;
+}
+
+.emoji-btn:hover {
+    transform: translateY(-5px);
+    background: #e9ecef;
+}
+
+.emoji-btn.selected {
+    border-color: #6c5ce7;
+    background: #e8e4ff;
+    transform: scale(1.1);
+}
+
+.emoji-btn .emoji {
+    font-size: 3rem;
+    margin-bottom: 8px;
+}
+
+.emoji-btn .label {
+    font-size: 0.9rem;
+    color: #636e72;
+    font-weight: bold;
+}
+
+.selected-display {
+    margin: 15px 0;
+    padding: 12px;
+    background: #e8e4ff;
+    border-radius: 12px;
+    font-size: 1.1rem;
+    color: #6c5ce7;
+    font-weight: bold;
+}
+
+.selected-display .emoji {
+    font-size: 1.5rem;
+}
+
+/* ===== 按鈕 ===== */
+.action-btns {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.btn-back, .btn-submit {
+    padding: 12px 30px;
+    font-size: 1rem;
+    font-weight: bold;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.btn-back {
+    background: #dfe6e9;
+    color: #636e72;
+}
+
+.btn-back:hover {
+    background: #b2bec3;
+}
+
+.btn-submit {
+    background: linear-gradient(135deg, #00b894, #00cec9);
+    color: white;
+    box-shadow: 0 4px 12px rgba(0,184,148,0.3);
+}
+
+.btn-submit:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(0,184,148,0.4);
+}
+
+.btn-submit:disabled {
+    background: #dfe6e9;
+    color: #b2bec3;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+/* ===== 結果區 ===== */
+.result-area h2 {
+    font-size: 1.6rem;
+    color: #00b894;
+    margin-bottom: 20px;
+}
+
+.result-content {
+    background: #f8f9fa;
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.result-content .game-result {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid #e9ecef;
+}
+
+.result-content .game-result:last-child {
+    border-bottom: none;
+}
+
+.result-content .game-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.result-content .game-icon {
+    font-size: 1.5rem;
+}
+
+.result-content .game-name {
+    font-size: 1rem;
+    font-weight: bold;
+    color: #2d3436;
+}
+
+.result-content .rating {
+    font-size: 1.8rem;
+}
+
+.summary {
+    background: linear-gradient(135deg, #e8e4ff, #d4c5ff);
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.summary h3 {
+    color: #6c5ce7;
+    font-size: 1.2rem;
+    margin-bottom: 10px;
+}
+
+.summary p {
+    color: #2d3436;
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+/* ===== 動畫 ===== */
+@keyframes popIn {
+    0% { transform: scale(0.5); opacity: 0; }
+    70% { transform: scale(1.1); }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+.result-area {
+    animation: popIn 0.5s ease;
+}
+
+/* ===== 設計心得區 ===== */
+.design-area {
+    text-align: left;
+    animation: popIn 0.5s ease;
+}
+
+.design-area h2 {
+    font-size: 1.5rem;
+    color: #6c5ce7;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.design-content {
+    margin-bottom: 20px;
+}
+
+.design-section {
+    background: #f8f9fa;
+    border-radius: 12px;
+    padding: 15px;
+    margin-bottom: 12px;
+    border-left: 4px solid #6c5ce7;
+}
+
+.design-section h3 {
+    color: #6c5ce7;
+    font-size: 1.1rem;
+    margin-bottom: 10px;
+}
+
+.design-section p {
+    color: #2d3436;
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+.design-section ul {
+    list-style: none;
+    padding: 0;
+}
+
+.design-section li {
+    color: #2d3436;
+    font-size: 0.95rem;
+    padding: 5px 0;
+    line-height: 1.5;
+}
+
+.design-section li::before {
+    content: '• ';
+    color: #6c5ce7;
+    font-weight: bold;
+}
+
+/* ===== 響應式 ===== */
+@media (max-width: 500px) {
+    .game-container { padding: 20px 15px; }
+    h1 { font-size: 1.8rem; }
+    .emoji-options { gap: 10px; }
+    .emoji-btn { min-width: 70px; padding: 12px 8px; }
+    .emoji-btn .emoji { font-size: 2.5rem; }
+}

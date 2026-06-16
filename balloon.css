@@ -1,0 +1,333 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(180deg, #87ceeb 0%, #e0f7fa 60%, #a5d6a7 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.game-container {
+    text-align: center;
+    padding: 15px;
+    width: 100%;
+    max-width: 700px;
+}
+
+h1 {
+    font-size: 2.5rem;
+    color: #2d3436;
+    text-shadow: 2px 2px 0 rgba(255,255,255,0.5);
+    margin-bottom: 5px;
+}
+
+.subtitle {
+    color: #636e72;
+    margin-bottom: 15px;
+    font-size: 0.95rem;
+}
+
+.home-btn {
+    display: inline-block;
+    padding: 8px 20px;
+    margin-bottom: 15px;
+    font-size: 0.95rem;
+    font-weight: bold;
+    color: white;
+    background: linear-gradient(135deg, #636e72, #2d3436);
+    border-radius: 20px;
+    text-decoration: none;
+    transition: all 0.3s;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+
+.home-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+
+/* ===== 選單 ===== */
+.menu-screen h2 {
+    font-size: 1.5rem;
+    color: #2d3436;
+    margin-bottom: 20px;
+}
+
+.difficulty-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.diff-btn {
+    padding: 20px 30px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: white;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.3s;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+.diff-btn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+}
+
+.diff-btn small {
+    font-size: 0.8rem;
+    opacity: 0.9;
+}
+
+.diff-btn.easy { background: linear-gradient(135deg, #00b894, #00cec9); }
+.diff-btn.medium { background: linear-gradient(135deg, #feca57, #f39c12); }
+.diff-btn.hard { background: linear-gradient(135deg, #ff6b6b, #ee5a24); }
+
+/* ===== 遊戲區 ===== */
+.game-hud {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+}
+
+.game-hud span {
+    font-size: 1rem;
+    font-weight: bold;
+    color: #2d3436;
+    background: white;
+    padding: 6px 14px;
+    border-radius: 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.play-area {
+    position: relative;
+    width: 100%;
+    height: 450px;
+    background: linear-gradient(180deg, rgba(135,206,235,0.3) 0%, rgba(165,214,167,0.3) 100%);
+    border-radius: 16px;
+    overflow: visible;
+    box-shadow: inset 0 0 20px rgba(0,0,0,0.05);
+    cursor: crosshair;
+}
+
+/* ===== 氣球 ===== */
+.balloon {
+    position: absolute;
+    width: 60px;
+    height: 75px;
+    cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32"><line x1="4" y1="28" x2="24" y2="8" stroke="%23e17055" stroke-width="3" stroke-linecap="round"/><circle cx="26" cy="6" r="4" fill="%23e17055"/></svg>') 4 28, pointer;
+    transition: transform 0.1s;
+    filter: drop-shadow(0 4px 6px rgba(0,0,0,0.2));
+}
+
+.balloon:hover {
+    transform: scale(1.1);
+}
+
+.balloon:active {
+    transform: scale(0.95);
+}
+
+.balloon-body {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    animation: wobble 2s ease-in-out infinite;
+}
+
+@keyframes wobble {
+    0%, 100% { transform: rotate(-3deg); }
+    50% { transform: rotate(3deg); }
+}
+
+.balloon-string {
+    position: absolute;
+    bottom: -20px;
+    left: 50%;
+    width: 2px;
+    height: 25px;
+    background: #636e72;
+    transform: translateX(-50%);
+}
+
+.balloon-shine {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    width: 15px;
+    height: 15px;
+    background: rgba(255,255,255,0.4);
+    border-radius: 50%;
+    transform: rotate(-30deg);
+}
+
+/* 氣球顏色 */
+.balloon-red .balloon-body { background: linear-gradient(135deg, #ff6b6b, #ee5a24); }
+.balloon-blue .balloon-body { background: linear-gradient(135deg, #74b9ff, #0984e3); }
+.balloon-green .balloon-body { background: linear-gradient(135deg, #55efc4, #00b894); }
+.balloon-yellow .balloon-body { background: linear-gradient(135deg, #ffeaa7, #fdcb6e); }
+.balloon-purple .balloon-body { background: linear-gradient(135deg, #a29bfe, #6c5ce7); }
+.balloon-pink .balloon-body { background: linear-gradient(135deg, #fd79a8, #e84393); }
+.balloon-orange .balloon-body { background: linear-gradient(135deg, #fab1a0, #e17055); }
+
+/* 特殊氣球 */
+.balloon-star .balloon-body {
+    background: linear-gradient(135deg, #fdcb6e, #f39c12);
+    animation: wobble 2s ease-in-out infinite, glow 1s ease-in-out infinite alternate;
+}
+
+.balloon-star .balloon-body::after {
+    content: '⭐';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 1.5rem;
+}
+
+@keyframes glow {
+    from { box-shadow: 0 0 10px rgba(253,203,110,0.5); }
+    to { box-shadow: 0 0 25px rgba(253,203,110,0.8); }
+}
+
+/* 破掉動畫 */
+.burst {
+    position: absolute;
+    pointer-events: none;
+}
+
+.burst-piece {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    border-radius: 3px;
+    animation: burstOut 0.5s ease-out forwards;
+}
+
+@keyframes burstOut {
+    0% { transform: translate(0, 0) rotate(0deg); opacity: 1; }
+    100% { transform: translate(var(--tx), var(--ty)) rotate(720deg); opacity: 0; }
+}
+
+/* 得分文字 */
+.score-popup {
+    position: absolute;
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #00b894;
+    pointer-events: none;
+    animation: popUp 0.8s ease-out forwards;
+    text-shadow: 1px 1px 0 white;
+}
+
+@keyframes popUp {
+    0% { transform: translateY(0) scale(0.5); opacity: 1; }
+    100% { transform: translateY(-60px) scale(1.2); opacity: 0; }
+}
+
+/* ===== 彈窗 ===== */
+.celebration-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+}
+
+.celebration-overlay.show {
+    display: flex;
+}
+
+.celebration-content {
+    background: white;
+    border-radius: 24px;
+    padding: 40px;
+    text-align: center;
+    animation: popIn 0.5s ease;
+    max-width: 400px;
+    width: 90%;
+}
+
+@keyframes popIn {
+    0% { transform: scale(0.5); opacity: 0; }
+    70% { transform: scale(1.1); }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+.celebration-content h2 {
+    font-size: 2rem;
+    color: #00b894;
+    margin-bottom: 10px;
+}
+
+.celebration-content p {
+    font-size: 1.1rem;
+    color: #636e72;
+    margin-bottom: 10px;
+}
+
+.celebration-content button {
+    margin-top: 15px;
+    padding: 12px 30px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: white;
+    background: linear-gradient(135deg, #00b894, #00cec9);
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.celebration-content button:hover {
+    transform: translateY(-3px);
+}
+
+/* ===== 紙屑 ===== */
+.confetti {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.confetti span {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    border-radius: 2px;
+    animation: fall 2s ease forwards;
+}
+
+@keyframes fall {
+    0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(300px) rotate(720deg); opacity: 0; }
+}
+
+/* ===== 製作人 ===== */
+.credits {
+    margin-top: 10px;
+    color: #b2bec3;
+    font-size: 0.8rem;
+}
+
+/* ===== 響應式 ===== */
+@media (max-width: 600px) {
+    h1 { font-size: 1.8rem; }
+    .play-area { height: 380px; }
+    .balloon { width: 50px; height: 63px; }
+    .game-hud span { font-size: 0.85rem; padding: 5px 10px; }
+}

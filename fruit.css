@@ -1,0 +1,229 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Arial', sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.game-container {
+    background: white;
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    text-align: center;
+    max-width: 750px;
+    width: 100%;
+}
+
+h1 {
+    color: #e53e3e;
+    font-size: 2.5rem;
+    margin-bottom: 5px;
+}
+
+.subtitle {
+    color: #718096;
+    font-size: 1rem;
+    margin-bottom: 15px;
+}
+
+.home-btn {
+    display: inline-block;
+    padding: 8px 20px;
+    margin-bottom: 15px;
+    font-size: 0.95rem;
+    font-weight: bold;
+    color: white;
+    background: linear-gradient(135deg, #636e72, #2d3436);
+    border-radius: 20px;
+    text-decoration: none;
+    transition: all 0.3s;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+
+.home-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+
+/* 選單畫面 */
+.menu-screen h2 {
+    color: #4a5568;
+    font-size: 1.8rem;
+    margin-bottom: 20px;
+}
+
+.difficulty-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.diff-btn {
+    padding: 20px 30px;
+    border: none;
+    border-radius: 15px;
+    font-size: 1.3rem;
+    font-weight: bold;
+    color: white;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    min-width: 140px;
+}
+
+.diff-btn small {
+    font-size: 0.8rem;
+    font-weight: normal;
+}
+
+.diff-btn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.3);
+}
+
+.diff-btn.beginner {
+    background: linear-gradient(135deg, #48bb78, #38a169);
+}
+
+.diff-btn.intermediate {
+    background: linear-gradient(135deg, #ed8936, #dd6b20);
+}
+
+.diff-btn.advanced {
+    background: linear-gradient(135deg, #e53e3e, #c53030);
+}
+
+/* 遊戲區域 */
+.game-area {
+    margin-top: 10px;
+}
+
+.game-hud {
+    display: flex;
+    justify-content: space-around;
+    margin-bottom: 10px;
+    font-size: 1.1rem;
+    color: #4a5568;
+    font-weight: bold;
+}
+
+#gameCanvas {
+    border: 3px solid #e2e8f0;
+    border-radius: 10px;
+    background: linear-gradient(180deg, #ebf8ff 0%, #e6fffa 50%, #f0fff4 100%);
+    display: block;
+    margin: 0 auto;
+    cursor: none;
+    max-width: 100%;
+}
+
+.credits {
+    margin-top: 15px;
+    color: #718096;
+    font-size: 0.9rem;
+}
+
+/* 鼓勵彈窗 */
+.celebration-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.celebration-content {
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    text-align: center;
+    position: relative;
+    animation: celebrationPop 0.5s ease;
+}
+
+@keyframes celebrationPop {
+    0% { transform: scale(0.5); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+.celebration-content h2 {
+    font-size: 2.5rem;
+    color: #48bb78;
+    margin-bottom: 20px;
+}
+
+.celebration-content p {
+    font-size: 1.2rem;
+    color: #4a5568;
+    margin-bottom: 15px;
+}
+
+#playAgainBtn {
+    background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    border-radius: 25px;
+    font-size: 1.2rem;
+    cursor: pointer;
+    margin-top: 20px;
+    transition: all 0.3s ease;
+}
+
+#playAgainBtn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 12px rgba(72, 187, 120, 0.4);
+}
+
+/* 紙屑動畫 */
+.confetti {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.confetti-piece {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background: #f6e05e;
+    top: -10px;
+    animation: confettiFall 3s ease-in-out forwards;
+}
+
+@keyframes confettiFall {
+    0% {
+        transform: translateY(0) rotateZ(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(100vh) rotateZ(720deg);
+        opacity: 0;
+    }
+}
+
+/* 響應式 */
+@media (max-width: 650px) {
+    h1 { font-size: 1.8rem; }
+    .diff-btn { min-width: 100px; padding: 15px 20px; font-size: 1.1rem; }
+    .game-hud { font-size: 0.9rem; }
+}

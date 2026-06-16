@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>氣球破破</title>
+    <link rel="stylesheet" href="balloon.css">
+</head>
+<body>
+    <div class="game-container">
+        <h1>氣球破破</h1>
+        <p class="subtitle">點擊氣球把它們破掉！小心別漏掉喔！</p>
+
+        <a href="games.html" class="home-btn">回首頁</a>
+
+        <div class="menu-screen" id="menuScreen">
+            <h2>選擇難度</h2>
+            <div class="difficulty-buttons">
+                <button class="diff-btn easy" onclick="startGame('easy')">簡單<br><small>氣球慢慢升</small></button>
+                <button class="diff-btn medium" onclick="startGame('medium')">普通<br><small>氣球快快升</small></button>
+                <button class="diff-btn hard" onclick="startGame('hard')">困難<br><small>氣球超快升</small></button>
+            </div>
+        </div>
+
+        <div class="game-area" id="gameArea" style="display:none;">
+            <div class="game-hud">
+                <span>分數：<span id="score">0</span></span>
+                <span>時間：<span id="timer">30</span>秒</span>
+                <span>漏掉：<span id="missed">0</span>/10</span>
+            </div>
+            <div class="play-area" id="playArea"></div>
+        </div>
+
+        <div class="credits">
+            <p>製作人：81410320</p>
+        </div>
+    </div>
+
+    <div class="celebration-overlay" id="celebrationOverlay">
+        <div class="celebration-content">
+            <div class="confetti" id="confetti"></div>
+            <h2>太棒了！</h2>
+            <p>你破了 <span id="finalPopped">0</span> 個氣球！</p>
+            <p>分數：<span id="finalScore">0</span></p>
+            <button onclick="backToMenu()">再玩一次</button>
+        </div>
+    </div>
+
+    <script src="balloon.js"></script>
+</body>
+</html>

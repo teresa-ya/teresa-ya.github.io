@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>水果切盤遊戲</title>
+    <link rel="stylesheet" href="fruit.css">
+</head>
+<body>
+    <div class="game-container">
+        <h1>水果切盤</h1>
+        <p class="subtitle">移動木刀切掉從空中掉下來的水果！</p>
+
+        <a href="games.html" class="home-btn">回首頁</a>
+
+        <div class="menu-screen" id="menuScreen">
+            <h2>選擇難度</h2>
+            <div class="difficulty-buttons">
+                <button class="diff-btn beginner" onclick="startGame('beginner')">初級<br><small>水果掉得慢</small></button>
+                <button class="diff-btn intermediate" onclick="startGame('intermediate')">中級<br><small>水果掉得快</small></button>
+                <button class="diff-btn advanced" onclick="startGame('advanced')">高級<br><small>水果掉得超快</small></button>
+            </div>
+        </div>
+
+        <div class="game-area" id="gameArea" style="display:none;">
+            <div class="game-hud">
+                <span>分數：<span id="score">0</span></span>
+                <span>時間：<span id="timer">60</span>秒</span>
+                <span>錯過：<span id="missed">0</span>/5</span>
+            </div>
+            <canvas id="gameCanvas" width="700" height="500"></canvas>
+        </div>
+
+        <div class="credits">
+            <p>製作人：81410320</p>
+        </div>
+    </div>
+
+    <div class="celebration-overlay" id="celebrationOverlay">
+        <div class="celebration-content">
+            <div class="confetti" id="confetti"></div>
+            <h2 id="resultTitle">太棒了！</h2>
+            <p id="resultMessage"></p>
+            <p>你的分數：<span id="finalScore">0</span></p>
+            <button id="playAgainBtn" onclick="backToMenu()">再玩一次</button>
+        </div>
+    </div>
+
+    <script src="fruit.js"></script>
+</body>
+</html>
